@@ -2,7 +2,13 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class AppService {
-  getData(): { message: string } {
-    return { message: 'Hello API' };
+  private readonly users = [
+    {
+      id: '123',
+      name: 'John Doe',
+    },
+  ];
+  getUserProfile(userId: string) {
+    return this.users.find((user) => user.id === userId);
   }
 }

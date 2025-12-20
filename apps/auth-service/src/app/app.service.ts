@@ -20,12 +20,22 @@ export class AppService {
 
       const token = this.jwtService.sign(payload);
 
-      return token;
+      return { token };
     }
 
     throw new RpcException({
       statusCode: 401,
       message: 'Invalid Credentials',
     });
+  }
+
+  async validateToken(token: string) {
+    try {
+      const decoded = this.jwtService.verify(token);
+
+      return { valid: true, userId: decoded.sub, role: decoded.role };
+    } catch {
+      return { valid: true, userId: null, role: null };
+    }
   }
 }
