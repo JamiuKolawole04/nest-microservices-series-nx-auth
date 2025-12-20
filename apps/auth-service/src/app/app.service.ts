@@ -13,7 +13,7 @@ export class AppService {
       credentials.password === 'password'
     ) {
       const payload = {
-        sub: 123,
+        sub: '123',
         username: credentials.username,
         role: 'admin',
       };

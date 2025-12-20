@@ -22,7 +22,7 @@ import { UserController } from './user/user.controller';
         transport: Transport.TCP,
         options: {
           host: '127.0.0.1',
-          port: 8879,
+          port: 8878,
         },
       },
     ]),
