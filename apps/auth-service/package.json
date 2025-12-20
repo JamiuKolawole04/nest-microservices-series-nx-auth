@@ -64,11 +64,13 @@
         ],
         "options": {
           "buildTarget": "@org/auth-service:build",
-          "runBuildTargetDependencies": false
+          "runBuildTargetDependencies": false,
+          "watch": true
         },
         "configurations": {
           "development": {
-            "buildTarget": "@org/auth-service:build:development"
+            "buildTarget": "@org/auth-service:build:development",
+            "watch": true
           },
           "production": {
             "buildTarget": "@org/auth-service:build:production"

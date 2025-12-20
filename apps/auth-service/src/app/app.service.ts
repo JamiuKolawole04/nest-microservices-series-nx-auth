@@ -1,5 +1,6 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { RpcException } from '@nestjs/microservices';
 
 @Injectable()
 export class AppService {
@@ -22,6 +23,9 @@ export class AppService {
       return token;
     }
 
-    throw new UnauthorizedException('Invalid Credentials');
+    throw new RpcException({
+      statusCode: 401,
+      message: 'Invalid Credentials',
+    });
   }
 }

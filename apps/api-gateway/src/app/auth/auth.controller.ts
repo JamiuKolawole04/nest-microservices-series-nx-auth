@@ -1,5 +1,6 @@
 import { Body, Controller, Inject, Post } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
+import { firstValueFrom } from 'rxjs';
 
 @Controller('auth')
 export class AuthController {
@@ -8,6 +9,6 @@ export class AuthController {
   ) {}
   @Post('login')
   async login(@Body() body: { username: string; password: string }) {
-    return this.authClient.send('auth-login', body);
+    return await firstValueFrom(this.authClient.send('auth-login', body));
   }
 }

@@ -64,11 +64,13 @@
         ],
         "options": {
           "buildTarget": "@org/user-service:build",
-          "runBuildTargetDependencies": false
+          "runBuildTargetDependencies": false,
+          "watch": true
         },
         "configurations": {
           "development": {
-            "buildTarget": "@org/user-service:build:development"
+            "buildTarget": "@org/user-service:build:development",
+            "watch": true
           },
           "production": {
             "buildTarget": "@org/user-service:build:production"
